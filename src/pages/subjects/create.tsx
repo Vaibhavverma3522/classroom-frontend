@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
 function SubjectsCreate() {
-    return (
-        <div>SubjectsCreate</div>
-    )
+  return <div>SubjectsCreate</div>;
 }
 
-export default SubjectsCreate
+export default SubjectsCreate;

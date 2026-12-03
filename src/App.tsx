@@ -1,8 +1,4 @@
-import {
-  Refine,
-  GitHubBanner,
-  Authenticated,
-} from "@refinedev/core";
+import { Refine, GitHubBanner, Authenticated } from "@refinedev/core";
 import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
 import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 
@@ -25,12 +21,12 @@ import { ThemeProvider } from "./components/refine-ui/theme/theme-provider";
 import "./App.css";
 import Dashboard from "@/pages/dashboard.tsx";
 import List from "@/pages/subjects/list.tsx";
-import {BookOpen, GraduationCap, Home} from "lucide-react";
+import { BookOpen, GraduationCap, Home } from "lucide-react";
 import SubjectsList from "@/pages/subjects/list.tsx";
 import SubjectsCreate from "@/pages/subjects/create.tsx";
 import ClassesList from "@/pages/classes/list.tsx";
 import ClassesCreate from "@/pages/classes/create.tsx";
-import {dataProvider} from "@/providers/data.ts";
+import { dataProvider } from "@/providers/data.ts";
 
 function App() {
   return (
@@ -47,36 +43,38 @@ function App() {
                 warnWhenUnsavedChanges: true,
                 projectId: "kPhViI-Kun2GJ-owURu9",
               }}
-              resources = {[
+              resources={[
                 {
-                  name: 'dashboard' ,
-                  list: '/',
-                  meta: {label:'Home' , icon:<Home/>}
+                  name: "dashboard",
+                  list: "/",
+                  meta: { label: "Home", icon: <Home /> },
                 },
                 {
-                  name: 'subjects',
-                  list: '/subjects',
-                  create:'/subjects/create',
-                  meta:{ label:'Subjects' , icon: <BookOpen/> }
+                  name: "subjects",
+                  list: "/subjects",
+                  create: "/subjects/create",
+                  meta: { label: "Subjects", icon: <BookOpen /> },
                 },
                 {
-                  name: 'classes',
-                  list: '/classes',
-                  create:'/classes/create',
-                  meta:{ label:'Classes' , icon: <GraduationCap/> }
-                }
+                  name: "classes",
+                  list: "/classes",
+                  create: "/classes/create",
+                  meta: { label: "Classes", icon: <GraduationCap /> },
+                },
               ]}
             >
               <Routes>
-                <Route element={
-                         <Layout>
-                           <Outlet />
-                         </Layout>
-                }>
-                  <Route path="/" element = {<Dashboard />} />
+                <Route
+                  element={
+                    <Layout>
+                      <Outlet />
+                    </Layout>
+                  }
+                >
+                  <Route path="/" element={<Dashboard />} />
 
                   <Route path="subjects">
-                    <Route index element={<SubjectsList/>} />
+                    <Route index element={<SubjectsList />} />
                     <Route path="create" element={<SubjectsCreate />} />
                   </Route>
 
