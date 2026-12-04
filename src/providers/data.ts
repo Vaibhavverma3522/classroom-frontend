@@ -1,6 +1,6 @@
 import { createDataProvider, CreateDataProviderOptions } from "@refinedev/rest";
 import { BACKEND_BASE_URL } from "@/constants/index.ts";
-import { CreateResponse, ListResponse } from "@/types";
+import { CreateResponse, GetOneResponse, ListResponse } from "@/types";
 import { HttpError } from "@refinedev/core";
 
 if (!BACKEND_BASE_URL)
@@ -67,7 +67,17 @@ const options: CreateDataProviderOptions = {
 
       return json.data ?? [];
     }
-  }
+  },
+
+  getOne: {
+    getEndpoint: ({ resource, id }) => `${resource}/${id}`,
+
+    mapResponse: async (response) => {
+      const json: GetOneResponse = await response.json();
+
+      return json.data ?? [];
+    }
+   }
 };
 
 const { dataProvider } = createDataProvider(BACKEND_BASE_URL, options);
